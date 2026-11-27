@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Bistro — ფრანგული რესტორანი თბილისში</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Animate.css — მზა ანიმაციები (საკლასო, AI) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <!-- AOS — ანიმაცია სქროლისას (საკლასო, AI) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- header -->
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="#" class="brand">
+        <span class="brand-name">Le Bistro</span>
+        <span class="brand-sub">by IT Step</span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="active">მთავარი</a>
+        <a href="menu.html">მენიუ</a>
+        <a href="#">ჩვენ შესახებ</a>
+        <a href="#">კონტაქტი</a>
+      </nav>
+      <a href="#" class="btn btn-dark header-btn">მაგიდის დაჯავშნა</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- hero -->
+    <section class="container hero">
+      <div class="hero-text">
+        <p class="eyebrow">ვერა · თბილისი</p>
+        <h1 class="animate__animated animate__fadeInUp">ფრანგული სამზარეულო თბილისის გულში</h1>
+        <p class="hero-lead">კლასიკური კერძები, თბილი ატმოსფერო და ახლად გამომცხვარი პური — ყოველდღე, შუადღიდან გვიან საღამომდე.</p>
+        <div class="hero-buttons">
+          <a href="menu.html" class="btn btn-dark">მენიუს ნახვა</a>
+          <a href="#" class="btn btn-light">დაჯავშნა</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://srmsapi.stepacademy.ge/api/v1/learning/images/7" alt="Boeuf Bourguignon">
+      </div>
+    </section>
+
+    <!-- features -->
+    <section class="features">
+      <div class="container features-list">
+        <article class="feature" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></svg>
+          </div>
+          <h3>ახალი პროდუქტები</h3>
+          <p>ბოსტნეულს და ხორცს ყოველ დილით ადგილობრივი ფერმერებისგან ვყიდულობთ.</p>
+        </article>
+        <article class="feature" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.9A4 4 0 0 1 7.5 6a5 5 0 0 1 9 0A4 4 0 0 1 18 13.9V20H6z"/><path d="M6 17h12"/></svg>
+          </div>
+          <h3>ფრანგი შეფი</h3>
+          <p>შეფი ლიონიდანაა და კლასიკურ რეცეპტებს ოცდაათწლიანი გამოცდილებით ამზადებს.</p>
+        </article>
+        <article class="feature" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>ღიაა ყოველდღე</h3>
+          <p>გელოდებით 12:00-დან 23:00-მდე, შაბათ-კვირასაც.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- menu -->
+    <section class="container menu">
+      <p class="eyebrow center">მენიუ</p>
+      <h2 data-aos="fade-up">შეფის რჩეული</h2>
+      <p class="section-lead" data-aos="fade-up" data-aos-delay="100">ამ კვირის სამი კერძი, რომელსაც შეფი განსაკუთრებით გირჩევთ.</p>
+      <div class="menu-list">
+        <article class="card" data-aos="zoom-in" data-aos-delay="0">
+          <span class="badge">შეფის რჩეული</span>
+          <div class="card-photo">
+            <img src="https://srmsapi.stepacademy.ge/api/v1/learning/images/8" alt="Duck Confit">
+          </div>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>Duck Confit</h3>
+              <span class="dots"></span>
+              <span class="price">₾36</span>
+            </div>
+            <p class="card-text">იხვის ბარკალი საკუთარ ცხიმში, შემწვარი კარტოფილით.</p>
+            <a href="#" class="card-btn">კალათაში დამატება</a>
+          </div>
+        </article>
+        <article class="card" data-aos="zoom-in" data-aos-delay="150">
+          <span class="badge">ახალი</span>
+          <div class="card-photo">
+            <img src="https://srmsapi.stepacademy.ge/api/v1/learning/images/4" alt="Quiche Lorraine">
+          </div>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>Quiche Lorraine</h3>
+              <span class="dots"></span>
+              <span class="price">₾15</span>
+            </div>
+            <p class="card-text">ღია ღვეზელი ბეკონით, კვერცხითა და ნაღებით. მიირთმევა მწვანე სალათთან ერთად.</p>
+            <a href="#" class="card-btn">კალათაში დამატება</a>
+          </div>
+        </article>
+        <article class="card" data-aos="zoom-in" data-aos-delay="300">
+          <span class="badge">ახალი</span>
+          <div class="card-photo">
+            <img src="https://srmsapi.stepacademy.ge/api/v1/learning/images/15" alt="Crème Brûlée">
+          </div>
+          <div class="card-body">
+            <div class="card-title">
+              <h3>Crème Brûlée</h3>
+              <span class="dots"></span>
+              <span class="price">₾13</span>
+            </div>
+            <p class="card-text">ვანილის კრემი შაქრის ხრაშუნა ქერქით.</p>
+            <a href="#" class="card-btn">კალათაში დამატება</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- gallery -->
+    <section class="container gallery-section" data-aos="fade-up">
+      <p class="eyebrow center">გალერეა</p>
+      <h2>ჩვენი სამზარეულო</h2>
+      <div class="gallery">
+        <img class="big" src="https://srmsapi.stepacademy.ge/api/v1/learning/images/7" alt="Boeuf Bourguignon">
+        <img src="https://srmsapi.stepacademy.ge/api/v1/learning/images/8" alt="Duck Confit">
+        <img src="https://srmsapi.stepacademy.ge/api/v1/learning/images/4" alt="Quiche Lorraine">
+        <img class="wide" src="https://srmsapi.stepacademy.ge/api/v1/learning/images/15" alt="Crème Brûlée">
+      </div>
+    </section>
+
+    <!-- hours -->
+    <section class="container hours" data-aos="fade-up">
+      <table>
+        <caption>სამუშაო საათები</caption>
+        <thead>
+          <tr>
+            <th scope="col">დღე</th>
+            <th scope="col">საათები</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ორშაბათი – ხუთშაბათი</td><td>12:00 – 23:00</td></tr>
+          <tr><td>პარასკევი – შაბათი</td><td>12:00 – 00:00</td></tr>
+          <tr><td>კვირა</td><td>12:00 – 22:00</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- booking -->
+    <section class="container">
+      <div class="booking">
+        <div class="booking-text" data-aos="fade-right">
+          <h2>დაჯავშნე მაგიდა დღესვე</h2>
+          <p>შაბათ-კვირას ადგილები სწრაფად ივსება — დაგვირეკე ან დაჯავშნე საიტზე.</p>
+        </div>
+        <a href="#" class="btn btn-cream">მაგიდის დაჯავშნა</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <span class="brand-name">Le Bistro</span>
+        <p>ფრანგული ბისტრო ვერაზე. კლასიკური სამზარეულო და თბილი ოთახები.</p>
+      </div>
+      <div class="footer-col">
+        <h3>მისამართი</h3>
+        <p>ვაჟა-ფშაველას გამზ. 12</p>
+        <p>თბილისი</p>
+      </div>
+      <div class="footer-col">
+        <h3>სამუშაო საათები</h3>
+        <p>ორშ–პარ: 12:00–23:00</p>
+        <p>შაბ–კვ: 12:00–00:00</p>
+      </div>
+      <div class="footer-col">
+        <h3>კონტაქტი</h3>
+        <p>+995 32 200 00 00</p>
+        <p>hello@lebistro.ge</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Le Bistro. ყველა უფლება დაცულია.</p>
+      <div class="social">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.5 3c.4 2.3 1.9 3.8 4.2 4v3.4c-1.6 0-3-.5-4.2-1.3V15a6 6 0 1 1-6-6h.6v3.5a2.6 2.6 0 1 0 2 2.5V3z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <a href="#" class="to-top">↑ ზემოთ</a>
+
+  <!-- AOS — script-ები body-ის ბოლოს; AOS.init() ბიბლიოტეკას რთავს -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+</body>
+</html>

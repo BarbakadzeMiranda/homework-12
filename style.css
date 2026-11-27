@@ -1,0 +1,707 @@
+/* ===== 1. reset ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+img {
+  max-width: 100%;        /* სურათი კონტეინერზე დიდი არ ხდება */
+  height: auto;
+  display: block;
+}
+
+/* ===== 2. საერთო ===== */
+html {
+  scroll-behavior: smooth; /* #ბმულები — რბილი სქროლით */
+}
+body {
+  font-family: "Noto Sans Georgian", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #2e2a26;
+  background-color: #f6f1e7;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1, h2, h3 {
+  font-family: "Noto Serif Georgian", serif;
+  line-height: 1.25;
+}
+h2 {
+  font-size: 2.25rem;
+  color: #5c1a23;
+  text-align: center;
+}
+.container {
+  width: 84%;             /* კიდეებთან — 8%-8% */
+  max-width: 1200px;      /* 1200px-ზე ფართო არ ხდება */
+  margin-inline: auto;    /* ცენტრში */
+}
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #a98545;
+}
+.center {
+  text-align: center;
+}
+
+/* ღილაკები */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s, scale 0.95s; /* რა და რამდენ ხანში */
+}
+.btn:active {
+  scale: 0.96;            /* დაჭერისას პატარავდება */
+}
+.btn:focus-visible {
+  outline: 3px solid #a98545; /* Tab-ით მისვლისას — ოქროსფერი ჩარჩო */
+  outline-offset: 3px;
+}
+.btn-dark {
+  background-color: #5c1a23;
+  color: #fdfaf2;
+}
+.btn-dark:hover {
+  background-color: #7a2430; /* ოდნავ ღია ბორდო */
+}
+.btn-light {
+  border: 1px solid #5c1a23;
+  color: #5c1a23;
+}
+.btn-light:hover {
+  background-color: #5c1a23; /* ივსება ბორდოთი */
+  color: #fdfaf2;
+}
+.btn-cream {
+  background-color: #fdfaf2;
+  color: #5c1a23;
+}
+.btn-cream:hover {
+  background-color: #efe6d4;
+}
+
+/* „ფეთქვა“ — იზრდება და პატარავდება */
+@keyframes pulse {
+  0%   { scale: 1; }
+  50%  { scale: 1.08; }
+  100% { scale: 1; }
+}
+
+/* ===== 3. header ===== */
+.site-header {
+  position: sticky;       /* სქროლისას — ზემოთ რჩება */
+  top: 0;
+  z-index: 10;            /* ბარათებს ზემოდან ფარავს */
+  background-color: rgba(253, 250, 242, 0.7); /* ნახევრად გამჭვირვალე */
+  backdrop-filter: blur(10px); /* უკან მყოფი გვერდი — ბუნდოვნად, „მინა“ */
+  border-bottom: 1px solid #ddd2bf;
+}
+.header-bar {
+  display: flex;          /* ლოგო, მენიუ და ღილაკი — ერთ ხაზზე */
+  align-items: center;    /* სიმაღლით — ცენტრში */
+  flex-wrap: wrap;        /* რაც არ ეტევა — ახალ ხაზზე */
+  gap: 16px 48px;
+  padding: 18px 0;
+}
+.brand {
+  display: flex;
+  flex-direction: column; /* ლოგოს ორი ხაზი — ერთმანეთის ქვეშ */
+}
+.brand-name {
+  font-family: "Noto Serif Georgian", serif;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: #5c1a23;
+}
+.brand-sub {
+  margin-top: 4px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a98545;
+}
+.main-nav {
+  display: flex;          /* ბმულები — ერთ ხაზზე */
+  flex-wrap: wrap;        /* ვიწრო ეკრანზე — ახალ ხაზზე */
+  gap: 8px 32px;
+  font-weight: 600;
+}
+.main-nav a {
+  transition: color 0.2s;
+}
+.main-nav a:hover {
+  color: #a98545;
+}
+.main-nav .active {
+  color: #5c1a23;
+  border-bottom: 2px solid #a98545;
+}
+.header-btn {
+  margin-left: auto;      /* ღილაკი — მარჯვენა კიდეზე */
+  padding: 10px 22px;
+  font-size: 0.9375rem;
+}
+
+/* ===== 4. hero ===== */
+.hero {
+  display: flex;          /* ტექსტი და სურათი — გვერდიგვერდ */
+  flex-wrap: wrap;        /* ადგილი თუ არ ჰყოფნის — ქვეშ-ქვეშ */
+  align-items: center;
+  gap: 40px 64px;
+  padding: 80px 0;
+}
+.hero-text,
+.hero-media {
+  flex: 1 1 320px;        /* თანაბარი სიგანით, მაგრამ არანაკლებ 320px */
+}
+.hero-media img {
+  width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 20px 40px rgba(46, 42, 38, 0.18);
+}
+.hero h1 {
+  margin: 12px 0 20px;
+  font-size: clamp(2rem, 5vw, 3.25rem); /* 32px-დან 52px-მდე */
+  color: #5c1a23;
+}
+.hero-lead {
+  font-size: 1.1875rem;
+  color: #6e645a;
+}
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;        /* ვიწრო ეკრანზე — ქვეშ-ქვეშ */
+  gap: 16px;
+  margin-top: 32px;
+}
+.hero-buttons .btn-light {
+  animation: pulse 0.6s ease-in-out 2s 3; /* დავალება: გახსნიდან 2 წამში — 3-ჯერ */
+}
+
+/* ===== 5. უპირატესობები ===== */
+.features {
+  background-color: #ece4d3;
+  padding: 64px 0;
+}
+.features-list {
+  display: flex;          /* სამი ბლოკი — მწკრივად */
+  flex-wrap: wrap;        /* ვიწრო ეკრანზე — ქვეშ-ქვეშ */
+  gap: 32px;
+}
+.feature {
+  flex: 1 1 220px;        /* თანაბარი სიგანით, არანაკლებ 220px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;    /* შიგთავსი — ცენტრში */
+  text-align: center;
+}
+.feature-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;    /* ხატულა — წრის ცენტრში */
+  width: 72px;
+  height: 72px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background-color: #5c1a23;
+  color: #fdfaf2;
+  transition: scale 0.3s, rotate 0.3s; /* დავალება */
+}
+.feature:hover .feature-icon {
+  scale: 1.15;            /* მაუსი ბლოკზეა — ხატულა დიდდება */
+  rotate: -10deg;         /* და ოდნავ ბრუნდება */
+}
+.feature h3 {
+  margin-bottom: 8px;
+  font-size: 1.375rem;
+}
+.feature p {
+  color: #6e645a;
+}
+
+/* ===== 6. მენიუ ===== */
+.menu {
+  padding: 88px 0;
+}
+.menu h2 {
+  margin: 8px 0 12px;
+}
+.section-lead {
+  margin-bottom: 48px;
+  color: #6e645a;
+  text-align: center;
+}
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* რამდენიც ეტევა — თითო არანაკლებ 260px */
+  gap: 32px;
+}
+.card {
+  position: relative;     /* ბეჯის ათვლის წერტილი */
+  display: flex;
+  flex-direction: column; /* სურათი და ტექსტი — სვეტად */
+  background-color: #fdfaf2;
+  border: 1px solid #c3b59c;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(46, 42, 38, 0.10);
+  transition: translate 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  translate: 0 -8px;      /* ზემოთ იწევს */
+  box-shadow: 0 18px 36px rgba(46, 42, 38, 0.25);
+}
+.card-photo {
+  overflow: hidden;       /* გადიდებული სურათი ჩარჩოს არ სცდება */
+  border-radius: 6px 6px 0 0;
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;    /* ყველა სურათი — ერთი პროპორციის */
+  object-fit: cover;      /* ავსებს ჩარჩოს, არ იწელება */
+  border-radius: 6px 6px 0 0;
+  transition: scale 0.4s;
+}
+.card:hover img {
+  scale: 1.08;            /* მაუსი ბარათზეა — სურათი დიდდება */
+}
+.badge {
+  position: absolute;     /* ბარათის ზედა მარჯვენა კუთხეში */
+  top: 12px;
+  right: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #a98545;
+  color: #fdfaf2;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.card-body {
+  flex: 1;                /* ავსებს ბარათის სიმაღლეს */
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 24px;
+}
+.card-title {
+  display: flex;
+  align-items: baseline;  /* სახელი და ფასი — ერთ ხაზზე */
+  gap: 10px;
+}
+.card-title h3 {
+  font-size: 1.375rem;
+}
+.dots {
+  flex: 1;                /* წერტილები ავსებს შუალედს */
+  border-bottom: 2px dotted #c3b59c;
+}
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #5c1a23;
+}
+.card-text {
+  margin: 10px 0 24px;
+  font-size: 1rem;
+  color: #6e645a;
+}
+.card-btn {
+  margin-top: auto;       /* ღილაკი — ბარათის ბოლოში */
+  align-self: flex-end;   /* და მარჯვნივ */
+  padding: 8px 18px;
+  border: 1px solid #5c1a23;
+  border-radius: 4px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #5c1a23;
+  transition: background-color 0.2s, color 0.2s, scale 0.1s;
+}
+.card-btn:hover {
+  background-color: #5c1a23;
+  color: #fdfaf2;
+}
+.card-btn:active {
+  scale: 0.96;
+}
+.card-btn:focus-visible {
+  outline: 3px solid #a98545;
+  outline-offset: 3px;
+}
+
+/* ===== 6.1 გალერეა ===== */
+.gallery-section {
+  padding-bottom: 88px;
+}
+.gallery-section h2 {
+  margin: 8px 0 40px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 220px;  /* ყველა სტრიქონი — 220px */
+  gap: 16px;
+}
+.gallery img {
+  width: 100%;
+  height: 100%;           /* მთელ უჯრას ავსებს */
+  object-fit: cover;      /* და არ იწელება */
+  border-radius: 6px;
+  filter: grayscale(40%); /* ოდნავ გაუფერულებული (საკლასო, AI) */
+  transition: filter 0.3s, scale 0.3s;
+}
+.gallery img:hover {
+  filter: grayscale(0);   /* მაუსზე — სრული ფერი */
+  scale: 1.03;
+}
+.big {
+  grid-row: span 2;       /* ორი სტრიქონი */
+}
+.wide {
+  grid-column: span 2;    /* ორი სვეტი */
+}
+
+/* ===== 6.2 სამუშაო საათები ===== */
+.hours {
+  padding-bottom: 88px;
+}
+.hours table {
+  width: 100%;
+  max-width: 560px;          /* ფართო ეკრანზე არ იწელება */
+  margin-inline: auto;       /* ცენტრში */
+  border-collapse: collapse; /* ჩარჩოები — ერთი ხაზით */
+}
+.hours caption {
+  margin-bottom: 20px;
+  font-family: "Noto Serif Georgian", serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #5c1a23;
+}
+.hours th,
+.hours td {
+  padding: 12px 20px;        /* ტექსტი ჩარჩოს არ ეხება */
+  border: 1px solid #c3b59c;
+  text-align: left;
+}
+.hours thead th {
+  background-color: #5c1a23; /* სათაური — ბორდო */
+  color: #fdfaf2;
+}
+.hours tbody tr:nth-child(even) {
+  background-color: #efe6d4; /* ზოლები */
+}
+
+/* ===== 7. დაჯავშნა ===== */
+.booking {
+  display: flex;
+  flex-wrap: wrap;        /* ვიწრო ეკრანზე — ღილაკი ტექსტის ქვეშ */
+  justify-content: space-between; /* ტექსტი — მარცხნივ, ღილაკი — მარჯვნივ */
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 88px;
+  padding: clamp(24px, 5vw, 56px); /* 24px-დან 56px-მდე */
+  border-radius: 6px;
+  background-color: #5c1a23;
+  color: #fdfaf2;
+}
+.booking h2 {
+  margin-bottom: 8px;
+  color: #fdfaf2;
+  text-align: left;
+}
+.booking p {
+  color: #e4dac6;
+}
+
+/* ===== 8. footer ===== */
+.site-footer {
+  background-color: #421219;
+  color: #e4dac6;
+}
+.footer-top {
+  display: flex;          /* ოთხი სვეტი — მწკრივად */
+  flex-wrap: wrap;        /* რაც არ ეტევა — ახალ ხაზზე */
+  gap: 32px 48px;
+  padding: 64px 0 40px;
+}
+.footer-brand {
+  flex: 2 1 260px;        /* ორჯერ ფართო, არანაკლებ 260px */
+}
+.footer-brand .brand-name {
+  color: #fdfaf2;
+}
+.footer-brand p {
+  max-width: 300px;
+  margin-top: 14px;
+}
+.footer-col {
+  flex: 1 1 160px;        /* არანაკლებ 160px */
+}
+.footer-col h3 {
+  margin-bottom: 12px;
+  font-size: 1.125rem;
+  color: #fdfaf2;
+}
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;        /* ვიწრო ეკრანზე — ქვეშ-ქვეშ */
+  gap: 12px;
+  justify-content: space-between; /* ტექსტი — მარცხნივ, ხატულები — მარჯვნივ */
+  align-items: center;
+  padding: 24px 0;
+  border-top: 1px solid #6b2a34;
+  font-size: 0.875rem;
+}
+.social {
+  display: flex;          /* ხატულები — ერთ ხაზზე */
+  gap: 12px;
+
+}
+.social a {
+  display: flex;
+  padding: 10px;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #a98545;
+  border-radius: 50%;
+  color: #fdfaf2;
+  transition: background-color 0.2s, translate 0.2s; /* საკლასო, AI */
+}
+.social a:hover {
+  background-color: #a98545; /* ოქროსფერი ფონი */
+  translate: 0 -3px;         /* ოდნავ ზემოთ */
+}
+.social a:focus-visible {
+  outline: 3px solid #a98545;
+  outline-offset: 3px;
+}
+
+/* ===== 9. ზემოთ ასვლის ღილაკი ===== */
+.to-top {
+  position: fixed;        /* ეკრანის კუთხეში, სქროლისას — ადგილზე */
+  right: 24px;
+  bottom: 24px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background-color: #5c1a23;
+  color: #fdfaf2;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(46, 42, 38, 0.3);
+  transition: translate 0.2s, background-color 0.2s; /* დავალება */
+}
+.to-top:hover {
+  translate: 0 -4px;      /* ოდნავ ზემოთ */
+  background-color: #7a2430;
+}
+.to-top:focus-visible {
+  outline: 3px solid #a98545;
+  outline-offset: 3px;
+}
+
+/* ===== 10. მენიუს გვერდი ===== */
+.menu-page {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-areas:
+    "intro intro"
+    "cats  prices"
+    "cats  lunch";
+  gap: 40px 64px;
+  padding: 64px 0 88px;
+}
+.menu-intro {
+  grid-area: intro;
+  animation: appear 0.8s ease-out; /* დავალება: გახსნისას ქვემოდან ამოდის */
+}
+
+/* გამოჩენა — ქვემოდან, გამჭვირვალედან */
+@keyframes appear {
+  from { opacity: 0; translate: 0 30px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+.menu-intro h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  color: #5c1a23;
+}
+.menu-intro p {
+  color: #6e645a;
+}
+.menu-cats {
+  grid-area: cats;
+  align-self: start;      /* სიმაღლით არ იწელება — sticky-სთვის */
+  position: sticky;       /* სქროლისას — ადგილზე */
+  top: 110px;             /* header-ის ქვემოთ */
+}
+.menu-cats h2 {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+  text-align: left;
+}
+.cats-nav {
+  display: flex;
+  flex-direction: column; /* ბმულები — ერთმანეთის ქვეშ */
+  gap: 4px;
+}
+.cats-nav a {
+  padding: 10px 14px;
+  border-left: 3px solid #c3b59c;
+  font-weight: 600;
+  transition: translate 0.2s, color 0.2s, border-color 0.2s; /* დავალება */
+}
+.cats-nav a:hover {
+  translate: 4px 0;       /* ოდნავ მარჯვნივ */
+  color: #5c1a23;
+  border-color: #a98545;
+}
+.cats-nav a:focus-visible {
+  outline: 3px solid #a98545;
+  outline-offset: 2px;
+}
+.menu-prices {
+  grid-area: prices;
+  display: grid;
+  gap: 48px;              /* ცხრილებს შორის */
+}
+.menu-lunch {
+  grid-area: lunch;
+}
+
+/* ფასების ცხრილები */
+.price-table {
+  width: 100%;
+  border-collapse: collapse; /* ჩარჩოები — ერთი ხაზით */
+  scroll-margin-top: 110px;  /* #ბმულით მოსვლისას — header-ის ქვეშ არ იმალება */
+}
+.price-table caption {
+  margin-bottom: 14px;
+  font-family: "Noto Serif Georgian", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #5c1a23;
+  text-align: left;
+}
+.price-table th,
+.price-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #c3b59c;
+  text-align: left;
+  vertical-align: top;
+}
+.price-table thead th {
+  background-color: #5c1a23;
+  color: #fdfaf2;
+  font-size: 0.875rem;
+}
+.price-table tbody tr {
+  transition: background-color 0.2s; /* დავალება */
+}
+.price-table tbody tr:nth-child(even) {
+  background-color: #efe6d4; /* ზოლები */
+}
+.price-table tbody tr:hover {
+  background-color: #e4d6bb; /* ზოლების შემდეგ წერია — ამიტომ იმარჯვებს */
+}
+.price-table .dish {
+  width: 30%;             /* ყველა ცხრილში — ერთნაირი სიგანე */
+  font-weight: 700;
+}
+.desc {
+  color: #6e645a;
+}
+.price-table .price {
+  text-align: right;      /* ფასი — მარჯვნივ */
+  font-weight: 700;
+  color: #5c1a23;
+  white-space: nowrap;    /* ₾ და რიცხვი არ იყოფა */
+}
+.price-table thead .price {
+  color: #fdfaf2;         /* სათაურში — ღია ფერი */
+}
+.price-table tfoot td {
+  background-color: #ece4d3;
+  font-weight: 700;
+}
+
+
+
+/* ===== 10.1 დავალება: ღილაკები და ბმულები ===== */
+.btn,
+.card-btn {
+  transition: background-color 0.2s, color 0.2s, translate 0.2s, box-shadow 0.2s, scale 0.1s;
+}
+.btn:hover,
+.card-btn:hover {
+  translate: 0 -4px;              /* მაუსზე — ოდნავ ზემოთ */
+  box-shadow: 0 8px 18px rgba(46, 42, 38, 0.25);
+}
+.btn:active,
+.card-btn:active {
+  translate: 0 0;                 /* დაჭერისას — ძირს და პატარავდება */
+  scale: 0.95;
+  box-shadow: none;
+}
+.main-nav a,
+.site-footer a {
+  display: inline-block;          /* scale-ს სჭირდება */
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s, scale 0.1s;
+}
+.main-nav a:hover,
+.site-footer a:hover {
+  color: #a98545;
+  border-bottom-color: #a98545;   /* ქვეშ ხაზი ჩნდება */
+}
+.main-nav a:active,
+.site-footer a:active {
+  scale: 0.95;
+}
+
+/* ===== 11. ტელეფონი და პლანშეტი ===== */
+@media (max-width: 768px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr; /* 2 სვეტი */
+  }
+  .menu-page {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "intro"
+      "cats"
+      "prices"
+      "lunch";
+    gap: 32px;
+    padding: 40px 0 64px;
+  }
+  .menu-cats {
+    position: static;     /* აღარ მიმაგრდება */
+  }
+  .cats-nav {
+    flex-direction: row;  /* ბმულები — ერთ ხაზზე */
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cats-nav a {
+    padding: 6px 14px;
+    border: 1px solid #c3b59c;
+    border-radius: 999px;
+  }
+}
+@media (max-width: 480px) {
+  .gallery {
+    grid-auto-rows: 150px;
+  }
+  .price-table th,
+  .price-table td {
+    padding: 10px 8px;
+    font-size: 0.9375rem;
+  }
+}
